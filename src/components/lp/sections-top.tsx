@@ -92,29 +92,20 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.35} className="relative mt-12 hidden lg:block">
             <div className="animate-float">
-              <DashboardMock />
+              <DemoVideo />
             </div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute -bottom-8 -right-6 w-56"
-            >
-              <CallPanelMock className="!p-3 [&_p.text-2xl]:text-lg" />
-            </motion.div>
           </Reveal>
         </div>
 
         <Reveal delay={0.2} className="lg:sticky lg:top-28">
-          <div className="relative rounded-3xl border border-primary/25 bg-card/80 p-6 shadow-float backdrop-blur sm:p-8">
-            <div className="pointer-events-none absolute -inset-px -z-10 rounded-3xl bg-gradient-brand opacity-20 blur-2xl" />
+          <div className="relative rounded-2xl border border-border bg-card p-6 shadow-float sm:p-8">
+            <div className="pointer-events-none absolute -inset-px -z-10 rounded-2xl bg-gradient-brand opacity-20 blur-2xl" />
             <LeadForm />
           </div>
         </Reveal>
 
         <Reveal className="lg:hidden">
-          <DashboardMock />
+          <DemoVideo />
         </Reveal>
       </div>
     </section>
