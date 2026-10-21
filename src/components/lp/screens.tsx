@@ -75,7 +75,7 @@ export function ModalShot({
   const m = modals[name];
   return (
     <div className={cn("overflow-hidden rounded-xl border border-border bg-card shadow-float", className)}>
-      <img src={m.src} alt={m.alt} width={730} height={907} loading="lazy" className="block h-auto w-full" />
+      <img src={m.src} alt={m.alt} width={730} height={869} loading="lazy" className="block h-auto w-full" />
     </div>
   );
 }
