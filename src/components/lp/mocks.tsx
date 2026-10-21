@@ -25,7 +25,7 @@ export function AppFrame({
   url = "app.nettcom.com.br",
 }: {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
   url?: string;
 }) {
   return (
@@ -91,7 +91,7 @@ const appts = [
   { t: "10:00", n: "Beatriz Rocha", p: "Dra. Helena · Sala 1", s: "Reagendado", c: "bg-muted text-muted-foreground" },
 ];
 
-export function DashboardMock({ className }: { className?: string }) {
+export function DashboardMock({ className }: { className?: string | undefined }) {
   return (
     <AppFrame className={className}>
       <div className="flex min-h-[340px]">
@@ -145,7 +145,7 @@ export function DashboardMock({ className }: { className?: string }) {
   );
 }
 
-export function InboxMock({ className }: { className?: string }) {
+export function InboxMock({ className }: { className?: string | undefined }) {
   return (
     <AppFrame className={className}>
       <div className="grid min-h-[320px] grid-cols-[120px_1fr] sm:grid-cols-[150px_1fr_140px]">
@@ -205,7 +205,7 @@ export function InboxMock({ className }: { className?: string }) {
   );
 }
 
-export function TranscriptionMock({ className }: { className?: string }) {
+export function TranscriptionMock({ className }: { className?: string | undefined }) {
   return (
     <AppFrame className={className}>
       <div className="flex min-h-[320px]">
@@ -256,7 +256,7 @@ export function TranscriptionMock({ className }: { className?: string }) {
   );
 }
 
-export function CallPanelMock({ className }: { className?: string }) {
+export function CallPanelMock({ className }: { className?: string | undefined }) {
   return (
     <div
       className={cn(
@@ -290,7 +290,7 @@ export function CallPanelMock({ className }: { className?: string }) {
   );
 }
 
-export function FinanceMock({ className }: { className?: string }) {
+export function FinanceMock({ className }: { className?: string | undefined }) {
   const rows = [
     ["Dra. Helena", "R$ 18.420", 82],
     ["Dr. André", "R$ 12.960", 58],

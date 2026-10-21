@@ -14,7 +14,7 @@ export function Reveal({
 }: {
   children: ReactNode;
   delay?: number;
-  className?: string;
+  className?: string | undefined;
   y?: number;
 }) {
   return (
@@ -31,7 +31,7 @@ export function Reveal({
   );
 }
 
-export function Stagger({ children, className }: { children: ReactNode; className?: string }) {
+export function Stagger({ children, className }: { children: ReactNode; className?: string | undefined }) {
   return (
     <motion.div
       className={className}
@@ -45,7 +45,7 @@ export function Stagger({ children, className }: { children: ReactNode; classNam
   );
 }
 
-export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
+export function StaggerItem({ children, className }: { children: ReactNode; className?: string | undefined }) {
   return (
     <motion.div
       className={className}
