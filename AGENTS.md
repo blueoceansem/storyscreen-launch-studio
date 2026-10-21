@@ -14,3 +14,4 @@
 - Landing page sections live in `src/components/lp/`; dark sections add the `dark` class on the `<section>` so tokens flip locally — keeps the alternating light/dark rhythm in one token set.
 - CTA buttons use `ShinyButton` (`.shiny-cta` in styles.css) — single source for the animated CTA style.
 - System screens are real client screenshots/video stored as `.asset.json` pointers in `src/assets/` and rendered through `src/components/lp/screens.tsx` — one place to swap or add screens.
+- The lead form lives only in the `LeadModal` pop-up (auto-opens on page load); any `ShinyButton` with `href="#demonstracao"` opens it — one form instance for every CTA.
