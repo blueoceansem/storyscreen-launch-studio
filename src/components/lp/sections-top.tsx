@@ -261,16 +261,16 @@ export function Solucao() {
               </ShinyButton>
             </Reveal>
           </div>
-          <Reveal delay={0.2} className="relative">
-            <DashboardMock />
+          <Reveal delay={0.2} className="relative md:pb-16">
+            <Screen name="relatorio" />
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.7 }}
-              className="absolute -bottom-12 -left-6 hidden w-[70%] md:block"
+              className="absolute -bottom-4 -left-6 hidden w-[34%] md:block"
             >
-              <InboxMock className="[&>div:last-child]:min-h-[220px]" />
+              <ModalShot name="cobranca" />
             </motion.div>
           </Reveal>
         </div>
@@ -302,13 +302,12 @@ export function Recursos() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-5 lg:grid-cols-3">
-          <Reveal className="lg:col-span-2">
-            <InboxMock />
+        <div className="mt-16 grid gap-5 lg:grid-cols-[1.9fr_1fr] lg:items-center">
+          <Reveal>
+            <Screen name="atendimentos" />
           </Reveal>
-          <Reveal delay={0.1} className="flex flex-col gap-5">
-            <CallPanelMock />
-            <FinanceMock />
+          <Reveal delay={0.15} className="mx-auto w-full max-w-sm lg:max-w-none">
+            <ModalShot name="agendar" />
           </Reveal>
         </div>
 
