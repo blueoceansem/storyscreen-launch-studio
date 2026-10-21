@@ -70,7 +70,7 @@ export function Hero() {
     >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent/50 px-4 py-1.5 text-xs font-semibold text-accent-foreground">
@@ -79,7 +79,7 @@ export function Hero() {
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-6 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
               Agende uma <span className="text-gradient-brand">demonstração personalizada</span>
             </h1>
           </Reveal>
@@ -90,22 +90,18 @@ export function Hero() {
               mais controle da operação.
             </p>
           </Reveal>
-          <Reveal delay={0.35} className="relative mt-12 hidden lg:block">
-            <div className="animate-float">
-              <DemoVideo />
-            </div>
+          <Reveal delay={0.3} className="mt-8">
+            <ShinyButton href={toForm}>
+              Agendar demonstração <ArrowRight className="size-4" />
+            </ShinyButton>
           </Reveal>
         </div>
 
-        <Reveal delay={0.2} className="lg:sticky lg:top-28">
-          <div className="relative rounded-2xl border border-border bg-card p-6 shadow-float sm:p-8">
-            <div className="pointer-events-none absolute -inset-px -z-10 rounded-2xl bg-gradient-brand opacity-20 blur-2xl" />
-            <LeadForm />
+        <Reveal delay={0.25} className="relative">
+          <div className="pointer-events-none absolute -inset-6 -z-10 rounded-3xl bg-gradient-brand opacity-20 blur-3xl" />
+          <div className="animate-float">
+            <DemoVideo />
           </div>
-        </Reveal>
-
-        <Reveal className="lg:hidden">
-          <DemoVideo />
         </Reveal>
       </div>
     </section>

@@ -41,7 +41,7 @@ function maskPhone(v: string) {
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
-export function LeadForm() {
+export function LeadForm({ onSuccess }: { onSuccess?: () => void } = {}) {
   const [values, setValues] = useState({
     nome: "",
     whatsapp: "",
@@ -67,6 +67,7 @@ export function LeadForm() {
       description: "Sem compromisso. Nossa equipe entrará em contato para agendar o melhor horário.",
     });
     setValues({ nome: "", whatsapp: "", email: "", clinica: "", profissionais: "" });
+    onSuccess?.();
   };
 
   const field = (
