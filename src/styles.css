@@ -276,13 +276,15 @@
   overflow: hidden;
   cursor: pointer;
   outline-offset: 4px;
-  padding: 1.1rem 2.25rem;
+  padding: 1rem 2rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1.2;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   border: 1px solid transparent;
-  border-radius: 360px;
+  border-radius: 0.5rem;
   color: var(--cta-fg);
   background:
     linear-gradient(var(--cta-bg), var(--cta-bg)) padding-box,
