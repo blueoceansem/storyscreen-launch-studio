@@ -56,7 +56,7 @@ export function Logo() {
 
 export function Header() {
   return (
-    <header className="dark fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 text-foreground backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 text-foreground backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
         <Logo />
         <ShinyButton href={toForm} className="!px-5 !py-2.5 text-sm">
@@ -72,7 +72,7 @@ export function Hero() {
   return (
     <section
       id={FORM_ID}
-      className="dark relative overflow-hidden bg-background pb-24 pt-32 text-foreground lg:pt-40"
+      className="relative overflow-hidden bg-background pb-24 pt-32 text-foreground lg:pt-40"
     >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
@@ -141,7 +141,7 @@ const dores = [
 
 export function Dores() {
   return (
-    <section className="relative bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative bg-background py-24 text-foreground lg:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl">
@@ -186,7 +186,7 @@ const agita = [
 
 export function Agitacao() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2 lg:items-center">
         <div>
@@ -235,7 +235,7 @@ export function Agitacao() {
 /* 5. Solução */
 export function Solucao() {
   return (
-    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -308,7 +308,7 @@ const recursos = [
 
 export function Recursos() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -358,7 +358,7 @@ const ia = [
 
 export function IA() {
   return (
-    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">

@@ -45,7 +45,7 @@ const beneficios = [
 
 export function Beneficios() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal>
@@ -80,7 +80,7 @@ const steps = [
 
 export function ComoFunciona() {
   return (
-    <section className="relative bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative bg-background py-24 text-foreground lg:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl">
@@ -135,7 +135,7 @@ const integracoes = [
 
 export function Integracoes() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2 lg:items-center">
         <div>
@@ -190,7 +190,7 @@ const seguranca = [
 
 export function Seguranca() {
   return (
-    <section className="relative bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative bg-background py-24 text-foreground lg:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl">
@@ -232,7 +232,7 @@ const paraQuem = [
 
 export function ParaQuem() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-5xl px-5">
         <Reveal className="text-center">
@@ -307,7 +307,7 @@ const objecoes = [
 
 export function Objecoes() {
   return (
-    <section className="relative bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative bg-background py-24 text-foreground lg:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <Stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {objecoes.map((o) => (
@@ -343,7 +343,7 @@ const oferta = [
 
 export function Oferta() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-6xl px-5">
         <Reveal>
@@ -440,7 +440,7 @@ const planos = [
 
 export function Planos() {
   return (
-    <section className="relative bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -504,7 +504,7 @@ const faq = [
 
 export function FAQ() {
   return (
-    <section className="dark relative bg-background py-24 text-foreground lg:py-32">
+    <section className="relative bg-background py-24 text-foreground lg:py-32">
       <div className="mx-auto max-w-3xl px-5">
         <Reveal className="text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl">Perguntas frequentes</h2>
@@ -535,7 +535,7 @@ export function FAQ() {
 /* 17. CTA final */
 export function CTAFinal() {
   return (
-    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-grid pointer-events-none absolute inset-0" />
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-4xl px-5 text-center">
