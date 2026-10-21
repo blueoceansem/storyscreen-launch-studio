@@ -407,3 +407,10 @@
     scale: 1.2;
   }
 }
+
+.shiny-cta.shiny-cta-light {
+  --cta-bg: var(--card);
+  --cta-bg-subtle: var(--border);
+  --cta-fg: var(--foreground);
+  --cta-dot: var(--primary);
+}
