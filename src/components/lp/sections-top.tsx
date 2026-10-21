@@ -30,27 +30,21 @@ import {
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { ShinyButton } from "./ShinyButton";
 import { LeadForm } from "./LeadForm";
-import {
-  CallPanelMock,
-  DashboardMock,
-  FinanceMock,
-  InboxMock,
-  TranscriptionMock,
-} from "./mocks";
+import { DemoVideo, ModalShot, PhoneShot, Screen } from "./screens";
+import logo from "@/assets/nettcom-clinic-logo.png.asset.json";
 
 export const FORM_ID = "demonstracao";
 export const toForm = `#${FORM_ID}`;
 
 export function Logo() {
   return (
-    <div className="flex items-center gap-2">
-      <div className="grid size-8 place-items-center rounded-lg bg-gradient-brand text-sm font-semibold text-primary-foreground">
-        N
-      </div>
-      <span className="text-lg font-semibold tracking-tight">
-        Nettcom <span className="font-normal text-muted-foreground">Clínicas</span>
-      </span>
-    </div>
+    <img
+      src={logo.url}
+      alt="Nettcom Clinic"
+      width={853}
+      height={460}
+      className="h-11 w-auto dark:brightness-0 dark:invert"
+    />
   );
 }
 

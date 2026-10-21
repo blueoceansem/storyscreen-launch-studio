@@ -455,7 +455,7 @@ export function Planos() {
                 className={cn(
                   "relative flex h-full flex-col rounded-3xl border p-8",
                   pl.hl
-                    ? "dark border-primary/40 bg-background text-foreground shadow-float lg:-my-4 lg:py-12"
+                    ? "border-primary/60 bg-accent text-foreground shadow-float ring-1 ring-primary/40 lg:-my-4 lg:py-12"
                     : "border-border bg-card shadow-soft",
                 )}
               >
