@@ -223,7 +223,7 @@ export function TranscriptionMock({ className }: { className?: string }) {
               <span
                 key={i}
                 className="w-[3px] rounded-full bg-primary/70"
-                style={{ height: `${20 + Math.abs(Math.sin(i * 1.7)) * 70}%` }}
+                style={{ height: `${Math.round(20 + Math.abs(Math.sin(i * 1.7)) * 70)}%` }}
               />
             ))}
           </div>
