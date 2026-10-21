@@ -69,7 +69,7 @@ export function Hero() {
     >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 md:items-center md:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <div>
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-accent/50 px-4 py-1.5 text-xs font-semibold text-accent-foreground">
@@ -78,7 +78,7 @@ export function Hero() {
             </span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-6 text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-6 text-4xl leading-[1.08] sm:text-5xl md:text-4xl lg:text-[3.4rem]">
               Agende uma <span className="text-gradient-brand">demonstração personalizada</span>
             </h1>
           </Reveal>
