@@ -357,8 +357,17 @@ export function IA() {
         </Reveal>
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
-          <Reveal className="lg:sticky lg:top-28">
-            <TranscriptionMock />
+          <Reveal className="relative pb-10 pr-10 lg:sticky lg:top-28 sm:pr-24">
+            <Screen name="telefonia" />
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute -bottom-6 right-0 w-[30%] max-w-[190px]"
+            >
+              <PhoneShot className="w-full animate-float" />
+            </motion.div>
           </Reveal>
           <Stagger className="grid gap-4 sm:grid-cols-2">
             {ia.map((x) => (
