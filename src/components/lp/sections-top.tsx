@@ -30,33 +30,27 @@ import {
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { ShinyButton } from "./ShinyButton";
 import { LeadForm } from "./LeadForm";
-import {
-  CallPanelMock,
-  DashboardMock,
-  FinanceMock,
-  InboxMock,
-  TranscriptionMock,
-} from "./mocks";
+import { DemoVideo, ModalShot, PhoneShot, Screen } from "./screens";
+import logo from "@/assets/nettcom-clinic-logo.png.asset.json";
 
 export const FORM_ID = "demonstracao";
 export const toForm = `#${FORM_ID}`;
 
 export function Logo() {
   return (
-    <div className="flex items-center gap-2">
-      <div className="grid size-8 place-items-center rounded-lg bg-gradient-brand text-sm font-semibold text-primary-foreground">
-        N
-      </div>
-      <span className="text-lg font-semibold tracking-tight">
-        Nettcom <span className="font-normal text-muted-foreground">Clínicas</span>
-      </span>
-    </div>
+    <img
+      src={logo.url}
+      alt="Nettcom Clinic"
+      width={853}
+      height={460}
+      className="h-11 w-auto dark:brightness-0 dark:invert"
+    />
   );
 }
 
 export function Header() {
   return (
-    <header className="dark fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 text-foreground backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 text-foreground backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
         <Logo />
         <ShinyButton href={toForm} className="!px-5 !py-2.5 text-sm">
@@ -72,7 +66,7 @@ export function Hero() {
   return (
     <section
       id={FORM_ID}
-      className="dark relative overflow-hidden bg-background pb-24 pt-32 text-foreground lg:pt-40"
+      className="relative overflow-hidden bg-background pb-24 pt-32 text-foreground lg:pt-40"
     >
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
@@ -98,29 +92,20 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.35} className="relative mt-12 hidden lg:block">
             <div className="animate-float">
-              <DashboardMock />
+              <DemoVideo />
             </div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="absolute -bottom-8 -right-6 w-56"
-            >
-              <CallPanelMock className="!p-3 [&_p.text-2xl]:text-lg" />
-            </motion.div>
           </Reveal>
         </div>
 
         <Reveal delay={0.2} className="lg:sticky lg:top-28">
-          <div className="relative rounded-3xl border border-primary/25 bg-card/80 p-6 shadow-float backdrop-blur sm:p-8">
-            <div className="pointer-events-none absolute -inset-px -z-10 rounded-3xl bg-gradient-brand opacity-20 blur-2xl" />
+          <div className="relative rounded-2xl border border-border bg-card p-6 shadow-float sm:p-8">
+            <div className="pointer-events-none absolute -inset-px -z-10 rounded-2xl bg-gradient-brand opacity-20 blur-2xl" />
             <LeadForm />
           </div>
         </Reveal>
 
         <Reveal className="lg:hidden">
-          <DashboardMock />
+          <DemoVideo />
         </Reveal>
       </div>
     </section>
@@ -141,7 +126,7 @@ const dores = [
 
 export function Dores() {
   return (
-    <section className="relative bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative bg-background py-24 text-foreground lg:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl">
@@ -186,7 +171,7 @@ const agita = [
 
 export function Agitacao() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2 lg:items-center">
         <div>
@@ -235,7 +220,7 @@ export function Agitacao() {
 /* 5. Solução */
 export function Solucao() {
   return (
-    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -276,16 +261,16 @@ export function Solucao() {
               </ShinyButton>
             </Reveal>
           </div>
-          <Reveal delay={0.2} className="relative">
-            <DashboardMock />
+          <Reveal delay={0.2} className="relative md:pb-16">
+            <Screen name="relatorio" />
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.7 }}
-              className="absolute -bottom-12 -left-6 hidden w-[70%] md:block"
+              className="absolute -bottom-4 -left-6 hidden w-[34%] md:block"
             >
-              <InboxMock className="[&>div:last-child]:min-h-[220px]" />
+              <ModalShot name="cobranca" />
             </motion.div>
           </Reveal>
         </div>
@@ -308,7 +293,7 @@ const recursos = [
 
 export function Recursos() {
   return (
-    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -317,13 +302,12 @@ export function Recursos() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-5 lg:grid-cols-3">
-          <Reveal className="lg:col-span-2">
-            <InboxMock />
+        <div className="mt-16 grid gap-5 lg:grid-cols-[1.9fr_1fr] lg:items-center">
+          <Reveal>
+            <Screen name="atendimentos" />
           </Reveal>
-          <Reveal delay={0.1} className="flex flex-col gap-5">
-            <CallPanelMock />
-            <FinanceMock />
+          <Reveal delay={0.15} className="mx-auto w-full max-w-sm lg:max-w-none">
+            <ModalShot name="agendar" />
           </Reveal>
         </div>
 
@@ -358,7 +342,7 @@ const ia = [
 
 export function IA() {
   return (
-    <section className="relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
+    <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-5">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -373,8 +357,17 @@ export function IA() {
         </Reveal>
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
-          <Reveal className="lg:sticky lg:top-28">
-            <TranscriptionMock />
+          <Reveal className="relative pb-10 pr-10 lg:sticky lg:top-28 sm:pr-24">
+            <Screen name="telefonia" />
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute -bottom-6 right-0 w-[30%] max-w-[190px]"
+            >
+              <PhoneShot className="w-full animate-float" />
+            </motion.div>
           </Reveal>
           <Stagger className="grid gap-4 sm:grid-cols-2">
             {ia.map((x) => (
