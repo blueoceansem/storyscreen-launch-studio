@@ -536,7 +536,7 @@ export function FAQ() {
 export function CTAFinal() {
   return (
     <section className="dark relative overflow-hidden bg-background py-24 text-foreground lg:py-32">
-      <div className="bg-grid pointer-events-none absolute inset-0" />
+      <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
       <div className="bg-section-glow pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-4xl px-5 text-center">
         <Reveal>
