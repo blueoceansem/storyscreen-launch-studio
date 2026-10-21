@@ -21,6 +21,7 @@ import {
   CTAFinal,
   Footer,
 } from "@/components/lp/sections-bottom";
+import { LeadModal } from "@/components/lp/LeadModal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,6 +66,7 @@ function Index() {
       <FAQ />
       <CTAFinal />
       <Footer />
+      <LeadModal />
     </main>
   );
 }

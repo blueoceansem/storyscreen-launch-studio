@@ -29,7 +29,6 @@ import {
 } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { ShinyButton } from "./ShinyButton";
-import { LeadForm } from "./LeadForm";
 import { DemoVideo, ModalShot, PhoneShot, Screen } from "./screens";
 import logo from "@/assets/nettcom-clinic-logo.png.asset.json";
 
