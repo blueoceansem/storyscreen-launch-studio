@@ -56,7 +56,7 @@ export function Logo() {
 
 export function Header() {
   return (
-    <header className="dark fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 text-foreground backdrop-blur-xl">
+    <header className="dark fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 text-foreground backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5">
         <Logo />
         <ShinyButton href={toForm} className="!px-5 !py-2.5 text-sm">
