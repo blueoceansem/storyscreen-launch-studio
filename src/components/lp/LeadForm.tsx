@@ -1,127 +1,107 @@
 import { useState, type FormEvent } from "react";
-import { z } from "zod";
-import { toast } from "sonner";
+import { ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { ShinyButton } from "./ShinyButton";
-import { ArrowRight } from "lucide-react";
 
-const options = [
-  "Trabalho sozinho",
+const sizes = [
+  "1 profissional",
   "2 a 5 profissionais",
   "6 a 10 profissionais",
   "Mais de 10 profissionais",
-  "Temos múltiplas unidades",
+];
+const fields = [
+  { name: "nome", label: "Nome completo", autoComplete: "name", minLength: 2, maxLength: 100 },
+  {
+    name: "whatsapp",
+    label: "WhatsApp profissional",
+    autoComplete: "tel",
+    type: "tel",
+    minLength: 10,
+    maxLength: 20,
+  },
+  {
+    name: "cargo",
+    label: "Cargo na clínica",
+    autoComplete: "organization-title",
+    minLength: 2,
+    maxLength: 100,
+  },
 ];
 
-const schema = z.object({
-  nome: z.string().trim().min(2, "Informe seu nome").max(100),
-  whatsapp: z
-    .string()
-    .trim()
-    .regex(/^[\d\s()+-]{10,20}$/, "Informe um WhatsApp válido"),
-  email: z.string().trim().email("Informe um e-mail válido").max(255),
-  clinica: z.string().trim().min(2, "Informe o nome da clínica").max(120),
-  profissionais: z.string().min(1, "Selecione uma opção"),
-});
+export function LeadForm() {
+  const [error, setError] = useState("");
 
-type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
-
-function maskPhone(v: string) {
-  const d = v.replace(/\D/g, "").slice(0, 11);
-  if (d.length <= 2) return d;
-  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-}
-
-export function LeadForm({ onSuccess }: { onSuccess?: () => void } = {}) {
-  const [values, setValues] = useState({
-    nome: "",
-    whatsapp: "",
-    email: "",
-    clinica: "",
-    profissionais: "",
-  });
-  const [errors, setErrors] = useState<Errors>({});
-
-  const set = (k: keyof typeof values, v: string) => setValues((s) => ({ ...s, [k]: v }));
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const r = schema.safeParse(values);
-    if (!r.success) {
-      const errs: Errors = {};
-      r.error.issues.forEach((i) => (errs[i.path[0] as keyof Errors] = i.message));
-      setErrors(errs);
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("nome") ?? "").trim();
+    const phone = String(data.get("whatsapp") ?? "").trim();
+    const role = String(data.get("cargo") ?? "").trim();
+    const size = String(data.get("profissionais") ?? "");
+    if (name.length < 2 || role.length < 2 || !sizes.includes(size)) {
+      setError("Confira seu nome, cargo e a quantidade de profissionais.");
       return;
     }
-    setErrors({});
-    toast.success("Recebemos seus dados!", {
-      description: "Sem compromisso. Nossa equipe entrará em contato para agendar o melhor horário.",
-    });
-    setValues({ nome: "", whatsapp: "", email: "", clinica: "", profissionais: "" });
-    onSuccess?.();
-  };
-
-  const field = (
-    id: keyof typeof values,
-    label: string,
-    props: React.InputHTMLAttributes<HTMLInputElement> = {},
-  ) => (
-    <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-xs font-semibold">
-        {label}
-      </Label>
-      <Input
-        id={id}
-        value={values[id]}
-        onChange={(e) => set(id, id === "whatsapp" ? maskPhone(e.target.value) : e.target.value)}
-        className="h-11 rounded-xl bg-background/60"
-        aria-invalid={!!errors[id]}
-        {...props}
-      />
-      {errors[id] && <p className="text-xs text-destructive">{errors[id]}</p>}
-    </div>
-  );
+    if (!/^[\d\s()+-]+$/.test(phone) || !/^(55)?\d{10,11}$/.test(phone.replace(/\D/g, ""))) {
+      setError("Informe um WhatsApp válido com DDD.");
+      return;
+    }
+    setError("");
+    const message = [
+      "Olá! Gostaria de agendar uma demonstração da Nettcom Clinic.",
+      `Nome: ${name}`,
+      `WhatsApp profissional: ${phone}`,
+      `Cargo na clínica: ${role}`,
+      `Quantidade de profissionais: ${size}`,
+    ].join("\n");
+    const url = new URL("https://wa.me/555125002664");
+    url.searchParams.set("text", message);
+    window.location.assign(url.toString());
+  }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate>
-      {field("nome", "Nome", { autoComplete: "name" })}
-      <div className="grid gap-4 sm:grid-cols-2">
-        {field("whatsapp", "WhatsApp", { inputMode: "tel", autoComplete: "tel" })}
-        {field("email", "E-mail", { type: "email", autoComplete: "email" })}
-      </div>
-      {field("clinica", "Nome da clínica", { autoComplete: "organization" })}
+    <form onSubmit={onSubmit} className="space-y-4">
+      {fields.map(({ name, label, ...props }) => (
+        <div key={name} className="space-y-1.5">
+          <Label htmlFor={name}>{label}</Label>
+          <Input
+            id={name}
+            name={name}
+            required
+            className="h-11 rounded-xl text-base md:text-base"
+            {...props}
+          />
+        </div>
+      ))}
       <div className="space-y-1.5">
-        <Label className="text-xs font-semibold">Quantos profissionais atuam na clínica?</Label>
-        <Select value={values.profissionais} onValueChange={(v) => set("profissionais", v)}>
-          <SelectTrigger className="h-11 rounded-xl bg-background/60" aria-invalid={!!errors.profissionais}>
-            <SelectValue placeholder="Selecione" />
-          </SelectTrigger>
-          <SelectContent>
-            {options.map((o) => (
-              <SelectItem key={o} value={o}>
-                {o}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {errors.profissionais && (
-          <p className="text-xs text-destructive">{errors.profissionais}</p>
-        )}
+        <Label htmlFor="profissionais">Quantidade de profissionais</Label>
+        <select
+          id="profissionais"
+          name="profissionais"
+          defaultValue=""
+          required
+          className="h-11 w-full rounded-xl border border-input bg-background px-3 text-base"
+        >
+          <option value="" disabled>
+            Selecione
+          </option>
+          {sizes.map((size) => (
+            <option key={size}>{size}</option>
+          ))}
+        </select>
       </div>
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       <ShinyButton type="submit" className="w-full">
-        Quero conhecer a Nettcom <ArrowRight className="size-4" />
+        Agendar minha demonstração <ArrowRight className="size-4 shrink-0" />
       </ShinyButton>
-      <p className="text-center text-xs text-muted-foreground">
-        Sem compromisso. Nossa equipe entrará em contato para agendar o melhor horário.
+      <p className="text-center text-sm text-muted-foreground">
+        Você confirma o envio pelo WhatsApp. Demonstração sem compromisso. Atendimento personalizado
+        para sua clínica.
       </p>
     </form>
   );

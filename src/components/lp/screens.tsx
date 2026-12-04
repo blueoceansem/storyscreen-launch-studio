@@ -40,9 +40,27 @@ export function AppFrame({
 }
 
 const screens = {
-  atendimentos: { src: atendimentos.url, alt: "Tela de atendimentos com conversas do WhatsApp integradas", url: "app.clinic.nettcom.io/conversas", w: 1920, h: 914 },
-  relatorio: { src: relatorio.url, alt: "Relatório geral com agendamentos, chamadas e receita", url: "app.clinic.nettcom.io/relatorios", w: 1920, h: 914 },
-  telefonia: { src: telefonia.url, alt: "Histórico de chamadas da telefonia com resumos por IA", url: "app.clinic.nettcom.io/telefonia", w: 1920, h: 914 },
+  atendimentos: {
+    src: atendimentos.url,
+    alt: "Tela de atendimentos com conversas do WhatsApp integradas",
+    url: "app.clinic.nettcom.io/conversas",
+    w: 1920,
+    h: 914,
+  },
+  relatorio: {
+    src: relatorio.url,
+    alt: "Relatório geral com agendamentos, chamadas e receita",
+    url: "app.clinic.nettcom.io/relatorios",
+    w: 1920,
+    h: 914,
+  },
+  telefonia: {
+    src: telefonia.url,
+    alt: "Histórico de chamadas da telefonia com resumos por IA",
+    url: "app.clinic.nettcom.io/telefonia",
+    w: 1920,
+    h: 914,
+  },
 } as const;
 
 export function Screen({
@@ -55,13 +73,23 @@ export function Screen({
   const s = screens[name];
   return (
     <AppFrame url={s.url} className={className}>
-      <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" className="block h-auto w-full" />
+      <img
+        src={s.src}
+        alt={s.alt}
+        width={s.w}
+        height={s.h}
+        loading="lazy"
+        className="block h-auto w-full"
+      />
     </AppFrame>
   );
 }
 
 const modals = {
-  agendar: { src: agendar.url, alt: "Janela de agendamento de consulta por especialidade e profissional" },
+  agendar: {
+    src: agendar.url,
+    alt: "Janela de agendamento de consulta por especialidade e profissional",
+  },
   cobranca: { src: cobranca.url, alt: "Janela de cobrança e pagamento da consulta" },
 } as const;
 
@@ -74,8 +102,20 @@ export function ModalShot({
 }) {
   const m = modals[name];
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-border bg-card shadow-float", className)}>
-      <img src={m.src} alt={m.alt} width={730} height={869} loading="lazy" className="block h-auto w-full" />
+    <div
+      className={cn(
+        "overflow-hidden rounded-xl border border-border bg-card shadow-float",
+        className,
+      )}
+    >
+      <img
+        src={m.src}
+        alt={m.alt}
+        width={730}
+        height={869}
+        loading="lazy"
+        className="block h-auto w-full"
+      />
     </div>
   );
 }
@@ -86,9 +126,8 @@ export function DemoVideo({ className }: { className?: string | undefined }) {
       <video
         src={demoVideo.url}
         poster={demoPoster.url}
-        autoPlay
-        loop
-        muted
+        controls
+        preload="metadata"
         playsInline
         aria-label="Demonstração da Nettcom Clinic"
         width={1600}
